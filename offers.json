@@ -7,6 +7,10 @@
     {
       "name": "金匠",
       "display_name": "金匠寿司"
+    },
+    {
+      "name": "滨寿司",
+      "display_name": "滨寿司 HAMA-SUSHI"
     }
   ],
   "offers": [
@@ -317,6 +321,118 @@
       "sale_price_fen": 1000,
       "pricing_terms": null,
       "source_url": "https://www.xiaohongshu.com/user/profile/61c19a25000000001f038378/6b0b058a000000002a039d55?xsec_token=ABwUETU_S8Vltx476j3qAa-_9j0AW62-hBAC3dmgCBCIA=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜第一弹",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-10",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "海鲜锅",
+      "item_name": "麻辣海鲜锅",
+      "original_price_fen": null,
+      "sale_price_fen": 2800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜第二弹",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "海鲜锅套餐",
+      "item_name": "和风海鲜锅＋乌冬面",
+      "original_price_fen": null,
+      "sale_price_fen": 3300,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "寿司",
+      "item_name": "火炙特大鳗鱼",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "寿司",
+      "item_name": "火炙焦糖特大鳗鱼",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "寿司",
+      "item_name": "大片切白烧星鳗",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "寿司",
+      "item_name": "大片切焦糖白烧星鳗",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "海苔包",
+      "item_name": "满满红虾仁鱼籽海苔包",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
+    },
+    {
+      "brand": "滨寿司",
+      "promotion": "暖锅渔鲜｜8元寿司尝鲜价",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "store_scope": "上海门店适用情况待确认（官号未列参与门店，请以门店实际供应为准）",
+      "terms": null,
+      "category": "海苔包",
+      "item_name": "满满蛋黄酱红虾仁鱼籽海苔包",
+      "original_price_fen": null,
+      "sale_price_fen": 800,
+      "pricing_terms": null,
+      "source_url": "https://www.xiaohongshu.com/user/profile/63494883000000001901efce/6b039f71000000002b01346a?xsec_token=ABakKyFu9mTp9x_TUQ7UbqMiHiwfb-UEh9bohrpG3wcwg=&xsec_source=pc_user"
     },
     {
       "brand": "金匠",

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>寿司优惠日历 · 上海</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./calendar.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div class="page-title">
+        <span class="site-mark" aria-hidden="true"></span>
+        <h1>寿司优惠日历</h1>
+      </div>
+      <span class="location"><span aria-hidden="true"></span>上海</span>
+    </header>
+    <div class="workspace">
+      <section class="panel calendar-panel" aria-labelledby="month-title">
+        <div class="calendar-header">
+          <h2 id="month-title"></h2>
+          <div class="calendar-controls">
+            <button type="button" id="today" class="today-control">今天</button>
+            <button type="button" id="previous" class="arrow previous" aria-label="上个月"></button>
+            <button type="button" id="next" class="arrow next" aria-label="下个月"></button>
+          </div>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="calendar-grid" id="calendar" role="group" aria-label="选择日期"></div>
+        <p id="calendar-status" class="calendar-status" role="status"><span class="legend-dot" aria-hidden="true"></span>有已收录优惠</p>
+      </section>
+      <section class="panel offers-panel" aria-labelledby="offers-title">
+        <div class="offers-header">
+          <div>
+            <div class="selected-date" id="selected-date"></div>
+            <h2 id="offers-title">当日优惠</h2>
+          </div>
+          <span class="offer-count" id="offer-count" hidden></span>
+        </div>
+        <div class="brand-list" id="offers" aria-live="polite" aria-busy="true"></div>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 后查看日历与优惠。</noscript>
+  </main>
+</body>
+</html>

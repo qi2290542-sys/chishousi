@@ -3,6 +3,7 @@ const calendarStatus = document.querySelector('#calendar-status');
 const monthTitle = document.querySelector('#month-title');
 const selectedDate = document.querySelector('#selected-date');
 const offerList = document.querySelector('#offers');
+const brandTabs = document.querySelector('#brand-tabs');
 const offerCount = document.querySelector('#offer-count');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
@@ -22,6 +23,10 @@ let chosen = todayInShanghai();
 let month = chosen.slice(0, 7);
 let monthRequest;
 let dayRequest;
+let activeBrand;
+let dailyOffers;
+
+const brandLabels = new Map([['金匠', '金匠寿司'], ['寿司郎', '寿司郎'], ['滨寿司', '滨寿司']]);
 
 function todayInShanghai() {
   const fields = Object.fromEntries(shanghaiDate.formatToParts().map(({ type, value }) => [type, value]));
@@ -114,7 +119,7 @@ async function loadMonth() {
 function renderOffer(offer) {
   const card = element('li', 'offer-card');
   const top = element('div', 'item-top');
-  const name = element('h4', 'item-name', offer.item_name);
+  const name = element('h3', 'item-name', offer.item_name);
   const prices = element('div', 'prices');
   const original = element('span', 'original-price');
   original.append('原价 ');
@@ -128,14 +133,18 @@ function renderOffer(offer) {
   top.append(name, prices);
   card.append(top);
 
-  const details = [
-    offer.promotion,
-    offer.category,
-    offer.store_scope,
-    offer.pricing_terms,
-    offer.terms,
-  ].filter(Boolean);
+  const details = [offer.promotion, offer.category, offer.pricing_terms, offer.terms]
+    .map(value => value?.replace(/(?:数量有限[，,、\s]*)?售完即止[。；;，,]?/g, '').replace(/[；;，,、\s]+$/, '').trim())
+    .filter(Boolean);
   if (details.length) card.append(element('p', 'item-details', [...new Set(details)].join(' · ')));
+
+  const stores = element('dl', 'store-details');
+  const participating = offer.participating_stores ?? (offer.excluded_stores ? '未公布' : offer.store_scope) ?? '未公布';
+  stores.append(
+    element('dt', '', '参与门店'), element('dd', '', participating),
+    element('dt', '', '不参与门店'), element('dd', '', offer.excluded_stores ?? '未公布'),
+  );
+  card.append(stores);
 
   if (/^https?:\/\//i.test(offer.source_url)) {
     const source = element('a', 'source-link', '查看原帖');
@@ -148,29 +157,77 @@ function renderOffer(offer) {
   return card;
 }
 
-function renderOffers(brands, offers) {
-  const sections = document.createDocumentFragment();
-  for (const brand of brands) {
-    const entries = offers.filter(offer => offer.brand === brand.name);
-    const section = element('section', 'brand-section');
-    section.append(element('h3', 'brand-title', brand.display_name));
-    if (entries.length) {
-      const list = element('ul', 'offer-list');
-      list.append(...entries.map(renderOffer));
-      section.append(list);
-    } else {
-      section.append(element('p', 'brand-empty', '这一天暂未收录优惠'));
-    }
-    sections.append(section);
+function selectBrand(tab, focus = false) {
+  activeBrand = tab.dataset.brand;
+  for (const button of brandTabs.children) {
+    const selected = button === tab;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
   }
-  if (!brands.length) sections.append(element('p', 'status-message', '暂无已核实的品牌来源'));
-  offerList.replaceChildren(sections);
-  offerCount.textContent = `${offers.length} 项优惠`;
-  offerCount.hidden = offers.length === 0;
+  offerList.setAttribute('aria-labelledby', tab.id);
+  if (focus) tab.focus();
+  if (!dailyOffers) return;
+
+  const entries = dailyOffers.filter(offer => offer.brand === activeBrand);
+  if (entries.length) {
+    const list = element('ul', 'offer-list');
+    list.append(...entries.map(renderOffer));
+    offerList.replaceChildren(list);
+  } else {
+    offerList.replaceChildren(element('p', 'brand-empty', '这一天暂未收录优惠'));
+  }
+  offerCount.textContent = `${entries.length} 项优惠`;
+  offerCount.hidden = false;
 }
+
+function renderOffers(brands, offers) {
+  dailyOffers = offers;
+  if (!brands.length) {
+    brandTabs.hidden = true;
+    brandTabs.replaceChildren();
+    offerList.removeAttribute('role');
+    offerList.removeAttribute('aria-labelledby');
+    offerList.replaceChildren(element('p', 'status-message', '暂无已核实的品牌来源'));
+    return;
+  }
+  const names = brands.map(brand => brand.name);
+  if (JSON.stringify(names) !== JSON.stringify([...brandTabs.children].map(tab => tab.dataset.brand))) {
+    const buttons = brands.map((brand, index) => {
+      const tab = element('button', 'brand-tab', brandLabels.get(brand.name) ?? brand.display_name);
+      tab.type = 'button';
+      tab.id = `brand-tab-${index}`;
+      tab.dataset.brand = brand.name;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', offerList.id);
+      tab.addEventListener('click', () => selectBrand(tab));
+      return tab;
+    });
+    brandTabs.replaceChildren(...buttons);
+  }
+  brandTabs.hidden = false;
+  offerList.setAttribute('role', 'tabpanel');
+  selectBrand([...brandTabs.children].find(tab => tab.dataset.brand === activeBrand) ?? brandTabs.firstElementChild);
+}
+
+brandTabs.addEventListener('keydown', event => {
+  const tabs = [...brandTabs.children];
+  const index = tabs.indexOf(event.target);
+  if (index === -1) return;
+  let nextIndex;
+  switch (event.key) {
+    case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
+    case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
+    case 'Home': nextIndex = 0; break;
+    case 'End': nextIndex = tabs.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  selectBrand(tabs[nextIndex], true);
+});
 
 async function loadDay() {
   dayRequest?.abort();
+  dailyOffers = null;
   const controller = new AbortController();
   dayRequest = controller;
   selectedDate.textContent = dateLabel.format(new Date(`${chosen}T00:00:00Z`));

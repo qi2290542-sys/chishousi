@@ -30,7 +30,7 @@ h1, h2, h3, h4, p { margin: 0; }
   margin: 66px auto 56px;
 }
 
-.page-header, .page-title, .calendar-header, .calendar-controls, .offers-header, .brand-title, .item-top {
+.page-header, .page-title, .calendar-header, .calendar-controls, .offers-header, .item-top {
   display: flex;
   align-items: center;
 }
@@ -136,10 +136,33 @@ h2 { font-size: 1.32rem; letter-spacing: -.04em; }
 .offers-header { border-bottom: 1px solid var(--line); padding-bottom: 17px; min-height: 64px; }
 .selected-date { margin-bottom: 5px; color: var(--accent-dark); font-size: .78rem; font-weight: 650; }
 .offer-count { background: var(--accent-tint); color: var(--accent-dark); border-radius: 999px; padding: 5px 9px; font-size: .75rem; white-space: nowrap; }
-.brand-section { padding-top: 16px; }
-.brand-section + .brand-section { margin-top: 16px; border-top: 1px solid var(--line); }
-.brand-title { gap: 8px; font-size: .96rem; }
-.brand-title::before { content: ""; width: 4px; height: 14px; border-radius: 3px; background: var(--olive); }
+.brand-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--page);
+}
+.brand-tab {
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 650;
+}
+.brand-tab:hover { color: var(--ink); }
+.brand-tab[aria-selected="true"] {
+  color: var(--accent-dark);
+  border-color: var(--line);
+  background: var(--paper);
+  box-shadow: 0 1px 3px #3824160d;
+}
 .brand-empty, .status-message { color: var(--muted); font-size: .84rem; line-height: 1.55; margin-top: 12px; }
 .offer-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 9px; }
 .offer-card { background: #f9f7f1; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -149,6 +172,16 @@ h2 { font-size: 1.32rem; letter-spacing: -.04em; }
 .prices strong { display: block; margin-top: 2px; color: var(--accent-dark); font-size: 1.12rem; }
 .original-price { color: var(--muted); }
 .item-details { margin-top: 6px; font-size: .76rem; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.store-details {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  font-size: .76rem;
+  line-height: 1.55;
+}
+.store-details dt { font-weight: 650; }
+.store-details dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
 .source-link { display: inline-block; margin-top: 8px; color: var(--accent-dark); text-underline-offset: 3px; font-size: .76rem; }
 .retry { margin-top: 10px; padding: 7px 10px; color: var(--accent-dark); background: var(--accent-tint); border: 0; border-radius: 7px; }
 
@@ -164,5 +197,4 @@ h2 { font-size: 1.32rem; letter-spacing: -.04em; }
   .calendar-header { margin-bottom: 12px; }
   .day { height: 46px; }
   .offers-header { padding-bottom: 12px; }
-  .brand-section { padding-top: 12px; }
 }

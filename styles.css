@@ -177,11 +177,15 @@ h2 { font-size: 1.32rem; letter-spacing: -.04em; }
   grid-template-columns: 5em minmax(0, 1fr);
   gap: 4px 8px;
   margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
   font-size: .76rem;
   line-height: 1.55;
 }
 .store-details dt { font-weight: 650; }
-.store-details dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.store-details dd { margin: 0; overflow-wrap: anywhere; }
+.store-list { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.store-confirm { margin: 4px 0 0; color: var(--accent-dark); font-size: .76rem; }
 .source-link { display: inline-block; margin-top: 8px; color: var(--accent-dark); text-underline-offset: 3px; font-size: .76rem; }
 .retry { margin-top: 10px; padding: 7px 10px; color: var(--accent-dark); background: var(--accent-tint); border: 0; border-radius: 7px; }
 

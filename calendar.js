@@ -116,6 +116,18 @@ async function loadMonth() {
   }
 }
 
+function appendStoreRow(stores, label, value, fallback) {
+  const names = value?.split('、').map(name => name.replace(/（上海市[^）]*）/u, '').trim()).filter(Boolean) ?? [];
+  const description = element('dd', '', names.length < 2 ? names[0] ?? fallback : '');
+  if (names.length > 1) {
+    const list = element('ul', 'store-list');
+    list.setAttribute('role', 'list');
+    list.append(...names.map(name => element('li', '', name)));
+    description.append(list);
+  }
+  stores.append(element('dt', '', label), description);
+}
+
 function renderOffer(offer) {
   const card = element('li', 'offer-card');
   const top = element('div', 'item-top');
@@ -139,12 +151,21 @@ function renderOffer(offer) {
   if (details.length) card.append(element('p', 'item-details', [...new Set(details)].join(' · ')));
 
   const stores = element('dl', 'store-details');
-  const participating = offer.participating_stores ?? (offer.excluded_stores ? '未公布' : offer.store_scope) ?? '未公布';
-  stores.append(
-    element('dt', '', '参与门店'), element('dd', '', participating),
-    element('dt', '', '不参与门店'), element('dd', '', offer.excluded_stores ?? '未公布'),
-  );
+  const participating = offer.participating_stores?.trim();
+  const excluded = offer.excluded_stores?.trim();
+  const unknown = (!participating && !excluded) || participating?.startsWith('上海门店适用情况待确认');
+  if (unknown) {
+    const legacyScope = offer.store_scope?.trim();
+    appendStoreRow(stores, '门店范围', legacyScope?.startsWith('上海门店适用情况待确认') ? null : legacyScope,
+      '上海门店待确认');
+  } else {
+    appendStoreRow(stores, '参与门店', participating, '待确认');
+    appendStoreRow(stores, '不参与门店', excluded, '待确认');
+  }
   card.append(stores);
+  if (unknown || !participating || !excluded) {
+    card.append(element('p', 'store-confirm', '到店前请向门店确认此优惠。'));
+  }
 
   if (/^https?:\/\//i.test(offer.source_url)) {
     const source = element('a', 'source-link', '查看原帖');
